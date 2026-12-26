@@ -44,7 +44,7 @@
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
           <span>📊</span> マイアプリ アクセス解析ダッシュボード
         </h1>
-        <p class="text-xs sm:text-sm text-indigo-200 mt-0.5">全5アプリ（健康管理・財務管理・自分史・ニュース・ムスリム問題ウォッチ）の統合分析</p>
+        <p class="text-xs sm:text-sm text-indigo-200 mt-0.5">全5アプリ（健康管理・財務管理・自分史・保守党・ムスリム問題ウォッチ）の統合分析</p>
       </div>
       <div class="flex items-center gap-2 self-end sm:self-auto">
         <span id="sync-status" class="text-xs bg-slate-700/80 text-slate-200 px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-slate-600">
@@ -75,8 +75,8 @@
       <button onclick="switchTab('history')" id="tab-history" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
         📖 自分史サイト
       </button>
-      <button onclick="switchTab('news')" id="tab-news" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-        📰 ニュース統合版
+      <button onclick="switchTab('hoshuto')" id="tab-hoshuto" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        🏛️ 保守党ウォッチ
       </button>
       <button onclick="switchTab('muslim')" id="tab-muslim" class="flex-1 min-w-[140px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
         🕌 ムスリム問題ウォッチ
@@ -99,24 +99,6 @@
         <span class="text-xs bg-white border border-slate-200 text-slate-600 px-3 py-1 rounded-full shadow-sm">
           測定ID: <strong>G-ZKVVRD15VN</strong>
         </span>
-      </div>
-    </div>
-
-    <!-- ニュース統合版用：GA4シート未設定時の案内＆ワンクリック連携バー -->
-    <div id="news-sheet-setup" class="hidden bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6 text-xs sm:text-sm text-blue-900">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <p class="font-bold mb-1">💡 「ニュース統合版（/hadanonews/）」専用GA4レポートシートの連携</p>
-          <p class="text-blue-800 text-xs leading-relaxed">
-            ニュース統合版用のGA4レポートシートを作成したら、そのスプレッドシートURL（またはID）を右の欄に貼り付けて「連携保存」を押すと、即座に実績が反映されます。
-          </p>
-        </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <input type="text" id="news-sheet-input" placeholder="スプレッドシートURLまたはID" class="px-3 py-1.5 rounded-lg border border-blue-300 text-xs w-56 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <button onclick="saveNewsSheetId()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition shrink-0">
-            連携保存
-          </button>
-        </div>
       </div>
     </div>
 
@@ -176,7 +158,7 @@
     <section id="app-comparison-section" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-          <span>⚖️</span> 全5アプリ 実測アクセス比較（GA4レポートシート 실시간同期）
+          <span>⚖️</span> 全5アプリ 実測アクセス比較（GA4レポートシート リアルタイム同期）
         </h3>
         <span class="text-xs text-slate-400">カードをクリックすると各アプリの国別詳細・内訳に切り替わります</span>
       </div>
@@ -265,11 +247,9 @@
     // スプレッドシートID定義（分割結合）
     const GENERAL_GA_SHEET_ID = ['1kGyEWXmzXkFC4UxzGzNRW', 's8QlNrhZS2jPVlIGwgkgJ8'].join('');
     const HISTORY_GA_SHEET_ID = ['1WL31c7Sh2sDyOve63Ioq7T', 'FiGe3Mmsy64V4W8wY-6xc'].join('');
+    const HOSHUTO_GA_SHEET_ID = ['1dSOUTufk0FOge6lKhAYnCE', 'ZlYwWwpkh5cVjHHvMx_bE'].join('');
     const MUSLIM_GA_SHEET_ID  = ['15Y7_aim6GN2f9MQC3imuNX', 'h9oH_sYaeBpeMz0zWD-cU'].join('');
     const MUSLIM_DB_SHEET_ID  = ['1oHSo8Jl4R3IIPBtGxLwd', 'QAv5czD1WTRc0VMKvsyYtlU'].join('');
-
-    // ニュース統合版用のGA4レポートシートID（作成後にここへ入れるか、画面上の入力欄から保存可能）
-    let NEWS_GA_SHEET_ID = localStorage.getItem('news_ga_sheet_id') || '';
 
     // 全5アプリの定義
     const APP_CATEGORIES = {
@@ -303,15 +283,15 @@
         sheetUrl: `https://docs.google.com/spreadsheets/d/${HISTORY_GA_SHEET_ID}/edit`,
         description: '不屈の人生賛歌・自分史アーカイブ'
       },
-      news: {
-        id: 'news',
-        name: 'ニュース統合版',
-        icon: '📰',
+      hoshuto: {
+        id: 'hoshuto',
+        name: '保守党ウォッチ',
+        icon: '🏛️',
         badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
         barClass: 'bg-blue-500',
-        repoUrl: 'https://atugistreet-max.github.io/hadanonews/',
-        sheetUrl: NEWS_GA_SHEET_ID ? `https://docs.google.com/spreadsheets/d/${NEWS_GA_SHEET_ID}/edit` : '',
-        description: '暮らし・制度・お金・秦野市の重要情報'
+        repoUrl: 'https://hoshuto-watch.github.io/',
+        sheetUrl: `https://docs.google.com/spreadsheets/d/${HOSHUTO_GA_SHEET_ID}/edit`,
+        description: '保守党 活動可視化ダッシュボード'
       },
       muslim: {
         id: 'muslim',
@@ -351,11 +331,16 @@
           { country: '（国不明）', users: 1, sessions: 1, engaged: 0, rate: 0.0, duration: '00:00', events: 4, views: 1 }
         ]
       },
+      hoshuto: {
+        name: 'GA4レポート_保守党ウォッチ',
+        sheetId: HOSHUTO_GA_SHEET_ID,
+        lastUpdated: '集計待ち',
+        fallbackRows: []
+      },
       muslim: {
         name: 'GA4レポート_ムスリムウォッチ',
         sheetId: MUSLIM_GA_SHEET_ID,
         lastUpdated: '2026-11-08 11:13:28',
-        // 2026-11-08 11:13:28 実行済みの実測データ（日本 53PV、合計 70PV）
         fallbackRows: [
           { country: '日本', users: 15, sessions: 28, engaged: 13, rate: 46.4, duration: '02:27', events: 350, views: 53 },
           { country: 'アメリカ', users: 8, sessions: 8, engaged: 1, rate: 12.5, duration: '00:04', events: 33, views: 8 },
@@ -367,12 +352,6 @@
           { country: 'スペイン', users: 1, sessions: 1, engaged: 0, rate: 0.0, duration: '00:00', events: 3, views: 1 },
           { country: 'イギリス', users: 1, sessions: 1, engaged: 0, rate: 0.0, duration: '00:00', events: 4, views: 1 }
         ]
-      },
-      news: {
-        name: 'GA4レポート_ニュース統合版',
-        sheetId: NEWS_GA_SHEET_ID,
-        lastUpdated: 'シート未連携',
-        fallbackRows: []
       },
       muslimArchive: {
         name: 'ムスリム問題ウォッチ 記事DB',
@@ -390,7 +369,7 @@
       }
     };
 
-    // 初期ページ別実測データ（ムスリムウォッチや自分史はシート同期後に最新値で自動更新）
+    // 初期ページ別実測データ（自分史・ムスリムウォッチ・保守党ウォッチはシート同期後に最新値で自動更新）
     const BASE_PAGE_DATA = [
       { title: '健康状態 統合管理ダッシュボード', app: 'health', views: 67, source: 'GA4ホーム画面 実測' },
       { title: '健康状態 統合管理', app: 'health', views: 2, source: 'GA4ホーム画面 実測' },
@@ -400,14 +379,14 @@
       { title: '自分史サイト（専用GA4シート集計）', app: 'history', views: 61, source: 'GA4レポート_自分史サイト 実測' },
       { title: '不屈の人生賛歌：Nobuzi Kitabata 自分史', app: 'history', views: 38, source: 'GA4ホーム画面 実測' },
       { title: 'ムスリム問題ウォッチ（/muslim/ 配下集計）', app: 'muslim', views: 70, source: 'GA4レポート_ムスリムウォッチ（2026-11-08 11:13 実測）' },
-      { title: 'ニュースダイジェスト統合版（/hadanonews/）', app: 'news', views: 0, source: '専用GA4レポートシート作成待ち' }
+      { title: '保守党 活動可視化ダッシュボード（hoshuto-watch.github.io）', app: 'hoshuto', views: 0, source: 'GA4レポート_保守党ウォッチ 連携済' }
     ];
 
     let appData = {
       general: { rows: [], lastUpdated: '' },
       history: { rows: [], lastUpdated: '' },
+      hoshuto: { rows: [], lastUpdated: '' },
       muslim:  { rows: [], lastUpdated: '' },
-      news:    { rows: [], lastUpdated: '' },
       muslimCategories: [...SHEETS_CONFIG.muslimArchive.fallbackCategories],
       pages: [...BASE_PAGE_DATA]
     };
@@ -499,7 +478,7 @@
         return { rows: [], lastUpdated: '未設定', fromFallback: true };
       }
 
-      // 1. まず「国別レポート」タブから直接最新の実測値を取得（要約タブの数式未評価・空欄化を回避）
+      // 1. まず「国別レポート」タブから直接最新の実測値を取得
       try {
         const rawReport = await fetchGvizTab(config.sheetId, '国別レポート');
         if (rawReport && rawReport.table && rawReport.table.rows) {
@@ -662,40 +641,27 @@
       return [...SHEETS_CONFIG.muslimArchive.fallbackCategories];
     }
 
-    // ニュース統合版のGA4シートIDをブラウザに保存して即時反映
-    function saveNewsSheetId() {
-      const raw = document.getElementById('news-sheet-input').value.trim();
-      if (!raw) return;
-      const match = raw.match(/\/d\/([a-zA-Z0-9-_]+)/);
-      const extractedId = match ? match[1] : raw;
-      localStorage.setItem('news_ga_sheet_id', extractedId);
-      NEWS_GA_SHEET_ID = extractedId;
-      SHEETS_CONFIG.news.sheetId = extractedId;
-      APP_CATEGORIES.news.sheetUrl = `https://docs.google.com/spreadsheets/d/${extractedId}/edit`;
-      loadAllData();
-    }
-
     async function loadAllData() {
       const statusEl = document.getElementById('sync-status');
       statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> 同期中...`;
 
-      const [genResult, histResult, muslimResult, newsResult, muslimCats] = await Promise.all([
+      const [genResult, histResult, hoshutoResult, muslimResult, muslimCats] = await Promise.all([
         fetchGAReportSheet('general'),
         fetchGAReportSheet('history'),
+        fetchGAReportSheet('hoshuto'),
         fetchGAReportSheet('muslim'),
-        fetchGAReportSheet('news'),
         fetchMuslimArchiveCounts()
       ]);
 
       appData.general = genResult;
       appData.history = histResult;
+      appData.hoshuto = hoshutoResult;
       appData.muslim  = muslimResult;
-      appData.news    = newsResult;
       appData.muslimCategories = muslimCats;
 
-      const histTotal   = calcCountrySummary(histResult.rows);
-      const muslimTotal = calcCountrySummary(muslimResult.rows);
-      const newsTotal   = calcCountrySummary(newsResult.rows);
+      const histTotal    = calcCountrySummary(histResult.rows);
+      const hoshutoTotal = calcCountrySummary(hoshutoResult.rows);
+      const muslimTotal  = calcCountrySummary(muslimResult.rows);
       const totalMuslimRecords = muslimCats.reduce((s, c) => s + c.count, 0);
 
       // 各シートの最新実測PVをページ一覧データに反映
@@ -707,6 +673,14 @@
         updatedPages[histIdx].source = `GA4レポート_自分史サイト（${histResult.lastUpdated}）`;
       }
 
+      const hoshutoIdx = updatedPages.findIndex(p => p.app === 'hoshuto');
+      if (hoshutoIdx !== -1) {
+        updatedPages[hoshutoIdx].views = hoshutoTotal.views;
+        updatedPages[hoshutoIdx].source = hoshutoTotal.views > 0
+          ? `GA4レポート_保守党ウォッチ（${hoshutoResult.lastUpdated} 実行済）`
+          : `GA4レポート_保守党ウォッチ（${hoshutoResult.lastUpdated}）`;
+      }
+
       const muslimIdx = updatedPages.findIndex(p => p.app === 'muslim');
       if (muslimIdx !== -1) {
         updatedPages[muslimIdx].views = muslimTotal.views;
@@ -714,20 +688,9 @@
       }
       APP_CATEGORIES.muslim.description = `GA4実測 ${muslimTotal.views} PV ／ 記事DB ${totalMuslimRecords}件収録`;
 
-      const newsIdx = updatedPages.findIndex(p => p.app === 'news');
-      if (newsIdx !== -1) {
-        updatedPages[newsIdx].views = newsTotal.views;
-        updatedPages[newsIdx].source = newsTotal.views > 0
-          ? `GA4レポート_ニュース統合版（${newsResult.lastUpdated}）`
-          : '専用GA4レポートシート未連携（/hadanonews/ シート作成後に自動反映）';
-      }
-      APP_CATEGORIES.news.description = newsTotal.views > 0
-        ? `GA4実測 ${newsTotal.views} PV（/hadanonews/）`
-        : '専用GA4レポートシート作成待ち';
-
       appData.pages = updatedPages;
 
-      if (!genResult.fromFallback || !histResult.fromFallback || !muslimResult.fromFallback) {
+      if (!genResult.fromFallback || !histResult.fromFallback || !hoshutoResult.fromFallback || !muslimResult.fromFallback) {
         statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> スプレッドシート同期済`;
       } else {
         statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-400"></span> 実測データ表示中`;
@@ -776,12 +739,12 @@
 
     function getMergedCountryRows() {
       const map = new Map();
-      // 総合管理シート ＋ 自分史シート ＋ ムスリムウォッチシート（＋ニュースシート）を合算
+      // 総合管理シート ＋ 自分史シート ＋ 保守党ウォッチシート ＋ ムスリムウォッチシートを合算
       const allSheetRows = [
         ...appData.general.rows,
         ...appData.history.rows,
-        ...appData.muslim.rows,
-        ...appData.news.rows
+        ...appData.hoshuto.rows,
+        ...appData.muslim.rows
       ];
 
       allSheetRows.forEach(r => {
@@ -808,7 +771,7 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ['all', 'health', 'finance', 'history', 'news', 'muslim'].forEach(t => {
+      ['all', 'health', 'finance', 'history', 'hoshuto', 'muslim'].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
           btn.className = 'flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm';
@@ -826,28 +789,26 @@
     function renderDashboard() {
       const linkEl = document.getElementById('app-direct-link');
       const sheetLinkEl = document.getElementById('sheet-direct-link');
-      const newsSetupEl = document.getElementById('news-sheet-setup');
       const muslimDbEl = document.getElementById('muslim-db-section');
       const countryNoteEl = document.getElementById('country-note');
       let countryRows = [];
 
-      const genSum    = calcCountrySummary(appData.general.rows);
-      const histSum   = calcCountrySummary(appData.history.rows);
-      const muslimSum = calcCountrySummary(appData.muslim.rows);
-      const newsSum   = calcCountrySummary(appData.news.rows);
+      const genSum     = calcCountrySummary(appData.general.rows);
+      const histSum    = calcCountrySummary(appData.history.rows);
+      const hoshutoSum = calcCountrySummary(appData.hoshuto.rows);
+      const muslimSum  = calcCountrySummary(appData.muslim.rows);
       const mergedRows = getMergedCountryRows();
       const mergedSum  = calcCountrySummary(mergedRows);
 
       if (currentTab === 'all') {
         document.getElementById('current-view-title').textContent = '🌐 全5アプリ統合サマリー（GA4レポートシート合算実測値）';
-        document.getElementById('last-updated-text').textContent = `ムスリムシート実行: ${appData.muslim.lastUpdated} ／ 自分史シート更新: ${appData.history.lastUpdated} ／ 総合管理シート実行: ${appData.general.lastUpdated}`;
+        document.getElementById('last-updated-text').textContent = `保守党シート実行: ${appData.hoshuto.lastUpdated} ／ ムスリムシート実行: ${appData.muslim.lastUpdated} ／ 自分史シート更新: ${appData.history.lastUpdated} ／ 総合管理シート実行: ${appData.general.lastUpdated}`;
         document.getElementById('app-comparison-section').classList.remove('hidden');
         document.getElementById('page-breakdown-badge').textContent = '全5アプリ表示';
         linkEl.classList.add('hidden');
         sheetLinkEl.classList.add('hidden');
-        newsSetupEl.classList.add('hidden');
         muslimDbEl.classList.add('hidden');
-        countryNoteEl.textContent = `※各GA4レポートシート合算実測値（総合163 + 自分史61 + ムスリム${muslimSum.views} = 計${mergedSum.views} PV）`;
+        countryNoteEl.textContent = `※各GA4レポートシート合算実測値（総合${genSum.views} + 自分史${histSum.views} + 保守党${hoshutoSum.views} + ムスリム${muslimSum.views} = 計${mergedSum.views} PV）`;
         countryRows = mergedRows;
 
         setKpiValues(
@@ -870,7 +831,6 @@
         linkEl.classList.remove('hidden');
         sheetLinkEl.href = meta.sheetUrl;
         sheetLinkEl.classList.remove('hidden');
-        newsSetupEl.classList.add('hidden');
         muslimDbEl.classList.remove('hidden');
 
         countryRows = [...appData.muslim.rows].sort((a, b) => b.sessions - a.sessions);
@@ -895,7 +855,6 @@
         linkEl.classList.remove('hidden');
         sheetLinkEl.href = meta.sheetUrl;
         sheetLinkEl.classList.remove('hidden');
-        newsSetupEl.classList.add('hidden');
         muslimDbEl.classList.add('hidden');
         countryRows = [...appData.history.rows].sort((a, b) => b.sessions - a.sessions);
         countryNoteEl.textContent = '※「GA4レポート_自分史サイト」スプレッドシートの実測データ';
@@ -909,48 +868,30 @@
           histSum.events
         );
 
-      } else if (currentTab === 'news') {
-        const meta = APP_CATEGORIES.news;
-        document.getElementById('current-view-title').textContent = `${meta.icon} ${meta.name} のアクセス状況（/hadanonews/）`;
-        document.getElementById('last-updated-text').textContent = NEWS_GA_SHEET_ID
-          ? `GA4レポート_ニュース統合版 最終実行: ${appData.news.lastUpdated}`
-          : `公開URL: ${meta.repoUrl} （専用GA4レポートシート未連携）`;
+      } else if (currentTab === 'hoshuto') {
+        const meta = APP_CATEGORIES.hoshuto;
+        document.getElementById('current-view-title').textContent = `${meta.icon} ${meta.name} のアクセス状況（hoshuto-watch.github.io）`;
+        document.getElementById('last-updated-text').textContent = `GA4レポート_保守党ウォッチ 最終実行: ${appData.hoshuto.lastUpdated}`;
         document.getElementById('app-comparison-section').classList.add('hidden');
-        document.getElementById('page-breakdown-badge').textContent = 'ニュース統合版のみ';
+        document.getElementById('page-breakdown-badge').textContent = '保守党ウォッチのみ';
         linkEl.href = meta.repoUrl;
         linkEl.classList.remove('hidden');
-        if (meta.sheetUrl) {
-          sheetLinkEl.href = meta.sheetUrl;
-          sheetLinkEl.classList.remove('hidden');
-        } else {
-          sheetLinkEl.classList.add('hidden');
-        }
-        newsSetupEl.classList.remove('hidden');
+        sheetLinkEl.href = meta.sheetUrl;
+        sheetLinkEl.classList.remove('hidden');
         muslimDbEl.classList.add('hidden');
 
-        if (newsSum.views > 0) {
-          countryRows = [...appData.news.rows].sort((a, b) => b.sessions - a.sessions);
-          countryNoteEl.textContent = '※「GA4レポート_ニュース統合版」（/hadanonews/）の実測データ';
-          setKpiValues(
-            newsSum.views, 'ニュースシート実測PV',
-            newsSum.users, 'ニュースシート実測ユーザー',
-            newsSum.sessions, 'ニュースシート実測セッション',
-            newsSum.engaged,
-            `${newsSum.rate}%`,
-            newsSum.events
-          );
-        } else {
-          countryRows = [...appData.general.rows].sort((a, b) => b.sessions - a.sessions);
-          countryNoteEl.textContent = '※参考：専用シート連携前のため「総合管理アプリ」共通プロパティの国別データを表示中';
-          setKpiValues(
-            0, '専用GA4シート作成待ち',
-            0, '専用GA4シート作成待ち',
-            0, '専用GA4シート作成待ち',
-            0,
-            '0.0%',
-            0
-          );
-        }
+        countryRows = [...appData.hoshuto.rows].sort((a, b) => b.sessions - a.sessions);
+        countryNoteEl.textContent = '※「GA4レポート_保守党ウォッチ」（hostName = hoshuto-watch.github.io フィルタ済）の国別実測データ';
+
+        const jpRow = appData.hoshuto.rows.find(r => r.country === '日本');
+        setKpiValues(
+          hoshutoSum.views, jpRow ? `保守党シート実測PV (日本${jpRow.views})` : '保守党シート実測PV',
+          hoshutoSum.users, jpRow ? `保守党シート実測ユーザー (日本${jpRow.users})` : '保守党シート実測ユーザー',
+          hoshutoSum.sessions, jpRow ? `保守党シート実測セッション (日本${jpRow.sessions})` : '保守党シート実測セッション',
+          hoshutoSum.engaged,
+          `${hoshutoSum.rate}%`,
+          hoshutoSum.events
+        );
 
       } else {
         // 総合健康管理 (health) または 財務管理 (finance)
@@ -964,7 +905,6 @@
         linkEl.classList.remove('hidden');
         sheetLinkEl.href = meta.sheetUrl;
         sheetLinkEl.classList.remove('hidden');
-        newsSetupEl.classList.add('hidden');
         muslimDbEl.classList.add('hidden');
         countryRows = [...appData.general.rows].sort((a, b) => b.sessions - a.sessions);
         countryNoteEl.textContent = '※「GA4レポート_総合管理アプリ」共通プロパティ全体の国別データ';
@@ -1005,8 +945,6 @@
         const meta = APP_CATEGORIES[key];
         const views = calcAppViews(key);
         const share = Math.round((views / totalViews) * 100);
-        // ★判定ロジック修正：アプリ名で決め打ちせず、実際にviews === 0のときだけ「シート未連携」と表示
-        const isPending = views === 0;
 
         let subDetail = '';
         if (key === 'muslim') {
@@ -1027,7 +965,7 @@
               <div class="flex items-center justify-between gap-1 mb-1.5">
                 <span class="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-1 truncate">${meta.icon} ${meta.name}</span>
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${meta.badgeClass}">
-                  ${isPending ? 'シート待ち' : `シェア ${share}%`}
+                  シェア ${share}%
                 </span>
               </div>
               <p class="text-[11px] text-slate-500 mb-3 line-clamp-1">${subDetail}</p>
@@ -1035,8 +973,8 @@
             <div>
               <div class="bg-white p-2.5 rounded-lg border border-slate-100 text-center mb-2.5">
                 <div class="text-[10px] text-slate-400">確認済み表示回数 (PV)</div>
-                <div class="font-bold ${isPending ? 'text-slate-400' : 'text-emerald-600'} text-lg mt-0.5">
-                  ${views.toLocaleString()} <span class="text-[11px] font-normal">${isPending ? '（未連携）' : '回'}</span>
+                <div class="font-bold ${views > 0 ? 'text-emerald-600' : 'text-slate-400'} text-lg mt-0.5">
+                  ${views.toLocaleString()} <span class="text-[11px] font-normal">回</span>
                 </div>
               </div>
               <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
@@ -1084,6 +1022,10 @@
 
     function renderCountryBars(rows, totalSessions) {
       const container = document.getElementById('country-bars');
+      if (!rows.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">まだ集計データがありません（GA4レポート実行後に反映されます）</p>`;
+        return;
+      }
       container.innerHTML = rows.map(r => {
         const pct = totalSessions > 0 ? ((r.sessions / totalSessions) * 100).toFixed(1) : 0;
         const flag = getCountryFlag(r.country);
@@ -1103,6 +1045,10 @@
 
     function renderCountryTable(rows) {
       const tbody = document.getElementById('country-table-body');
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">まだ集計データがありません（GA4レポート実行後に反映されます）</td></tr>`;
+        return;
+      }
       tbody.innerHTML = rows.map(r => {
         const flag = getCountryFlag(r.country);
         return `
