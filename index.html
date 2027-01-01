@@ -44,7 +44,7 @@
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
           <span>📊</span> マイアプリ アクセス解析ダッシュボード
         </h1>
-        <p class="text-xs sm:text-sm text-indigo-200 mt-0.5">全5アプリ（健康管理・財務管理・自分史・保守党・ムスリム問題ウォッチ）の統合分析</p>
+        <p class="text-xs sm:text-sm text-indigo-200 mt-0.5">全6アプリ（健康管理・財務管理・自分史・保守党・青い旗・ムスリム問題ウォッチ）の統合分析</p>
       </div>
       <div class="flex items-center gap-2 self-end sm:self-auto">
         <span id="sync-status" class="text-xs bg-slate-700/80 text-slate-200 px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-slate-600">
@@ -62,23 +62,26 @@
   <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
 
     <!-- アプリ切り替えタブ -->
-    <div class="bg-white rounded-xl p-1.5 shadow-sm border border-slate-200 flex flex-wrap gap-1.5 mb-6">
-      <button onclick="switchTab('all')" id="tab-all" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
+    <div class="bg-white rounded-xl p-1.5 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 mb-6">
+      <button onclick="switchTab('all')" id="tab-all" class="py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm">
         🌐 全体サマリー
       </button>
-      <button onclick="switchTab('health')" id="tab-health" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+      <button onclick="switchTab('health')" id="tab-health" class="py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
         🏥 総合健康管理
       </button>
-      <button onclick="switchTab('finance')" id="tab-finance" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+      <button onclick="switchTab('finance')" id="tab-finance" class="py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
         💰 財務管理
       </button>
-      <button onclick="switchTab('history')" id="tab-history" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+      <button onclick="switchTab('history')" id="tab-history" class="py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
         📖 自分史サイト
       </button>
-      <button onclick="switchTab('hoshuto')" id="tab-hoshuto" class="flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+      <button onclick="switchTab('hoshuto')" id="tab-hoshuto" class="py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
         🏛️ 保守党ウォッチ
       </button>
-      <button onclick="switchTab('muslim')" id="tab-muslim" class="flex-1 min-w-[140px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+      <button onclick="switchTab('aoihata')" id="tab-aoihata" class="py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
+        🚩 青い旗ウォッチ
+      </button>
+      <button onclick="switchTab('muslim')" id="tab-muslim" class="col-span-2 sm:col-span-2 lg:col-span-1 py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
         🕌 ムスリム問題ウォッチ
       </button>
     </div>
@@ -86,10 +89,10 @@
     <!-- 対象情報バー＆アプリ直通リンク -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 px-1">
       <div>
-        <h2 id="current-view-title" class="text-lg font-bold text-slate-800">🌐 全アプリ統合サマリー</h2>
-        <p id="last-updated-text" class="text-xs text-slate-500">最終更新: 確認中...</p>
+        <h2 id="current-view-title" class="text-lg font-bold text-slate-800">🌐 全6アプリ統合サマリー</h2>
+        <p id="last-updated-text" class="text-xs text-slate-500 leading-relaxed">最終更新: 確認中...</p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
         <a id="app-direct-link" href="https://github.com/atugistreet-max" target="_blank" rel="noopener" class="hidden text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold px-3 py-1 rounded-full transition">
           🚀 この公開アプリを開く ↗
         </a>
@@ -145,7 +148,7 @@
       <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 kpi-card">
         <p class="text-xs font-bold text-slate-400 mb-1">📈 エンゲージ率</p>
         <p id="kpi-rate" class="text-2xl sm:text-3xl font-bold text-blue-600">0%</p>
-        <p class="text-[11px] text-slate-400 mt-1">直帰しなかった割合</p>
+        <p id="kpi-rate-sub" class="text-[11px] text-slate-400 mt-1">直帰しなかった割合</p>
       </div>
       <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 kpi-card">
         <p class="text-xs font-bold text-slate-400 mb-1">⚡ イベント発生数</p>
@@ -154,15 +157,15 @@
       </div>
     </section>
 
-    <!-- 5つのアプリ別 比較カードセクション -->
+    <!-- 6つのアプリ別 比較カードセクション（PCは3枚×2段、スマホは縦積み） -->
     <section id="app-comparison-section" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
         <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
-          <span>⚖️</span> 全5アプリ 実測アクセス比較（GA4レポートシート リアルタイム同期）
+          <span>⚖️</span> 全6アプリ 実測アクセス比較（GA4レポートシート リアルタイム同期）
         </h3>
         <span class="text-xs text-slate-400">カードをクリックすると各アプリの国別詳細・内訳に切り替わります</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5" id="app-comparison-cards">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="app-comparison-cards">
         <!-- JSで動的描画 -->
       </div>
     </section>
@@ -173,7 +176,7 @@
         <h3 class="text-sm font-bold text-slate-700 flex items-center gap-1.5">
           <span>📑</span> アプリ・ページ別 アクセス内訳
         </h3>
-        <span id="page-breakdown-badge" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-medium">全ページ</span>
+        <span id="page-breakdown-badge" class="text-xs bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full font-medium">全6アプリ表示</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm">
@@ -248,10 +251,11 @@
     const GENERAL_GA_SHEET_ID = ['1kGyEWXmzXkFC4UxzGzNRW', 's8QlNrhZS2jPVlIGwgkgJ8'].join('');
     const HISTORY_GA_SHEET_ID = ['1WL31c7Sh2sDyOve63Ioq7T', 'FiGe3Mmsy64V4W8wY-6xc'].join('');
     const HOSHUTO_GA_SHEET_ID = ['1dSOUTufk0FOge6lKhAYnCE', 'ZlYwWwpkh5cVjHHvMx_bE'].join('');
+    const AOIHATA_GA_SHEET_ID = ['1ZV4GyCmSis0oN63k2Zx7j', 'FJ580KCPS1T175c8UN1teo'].join('');
     const MUSLIM_GA_SHEET_ID  = ['15Y7_aim6GN2f9MQC3imuNX', 'h9oH_sYaeBpeMz0zWD-cU'].join('');
     const MUSLIM_DB_SHEET_ID  = ['1oHSo8Jl4R3IIPBtGxLwd', 'QAv5czD1WTRc0VMKvsyYtlU'].join('');
 
-    // 全5アプリの定義
+    // 全6アプリの定義
     const APP_CATEGORIES = {
       health: {
         id: 'health',
@@ -292,6 +296,16 @@
         repoUrl: 'https://hoshuto-watch.github.io/',
         sheetUrl: `https://docs.google.com/spreadsheets/d/${HOSHUTO_GA_SHEET_ID}/edit`,
         description: '保守党 活動可視化ダッシュボード'
+      },
+      aoihata: {
+        id: 'aoihata',
+        name: '青い旗ウォッチ',
+        icon: '🚩',
+        badgeClass: 'bg-blue-100 text-blue-950 border-blue-400',
+        barClass: 'bg-blue-800',
+        repoUrl: 'https://hoshuto-watch.github.io/hatamise/',
+        sheetUrl: `https://docs.google.com/spreadsheets/d/${AOIHATA_GA_SHEET_ID}/edit`,
+        description: '一般党員の旗見せ・日常活動記録'
       },
       muslim: {
         id: 'muslim',
@@ -337,6 +351,12 @@
         lastUpdated: '集計待ち',
         fallbackRows: []
       },
+      aoihata: {
+        name: 'GA4レポート_青い旗ウォッチ',
+        sheetId: AOIHATA_GA_SHEET_ID,
+        lastUpdated: '集計待ち',
+        fallbackRows: []
+      },
       muslim: {
         name: 'GA4レポート_ムスリムウォッチ',
         sheetId: MUSLIM_GA_SHEET_ID,
@@ -369,7 +389,7 @@
       }
     };
 
-    // 初期ページ別実測データ（自分史・ムスリムウォッチ・保守党ウォッチはシート同期後に最新値で自動更新）
+    // 初期ページ別実測データ（自分史・ムスリムウォッチ・保守党ウォッチ・青い旗ウォッチはシート同期後に最新値で自動更新）
     const BASE_PAGE_DATA = [
       { title: '健康状態 統合管理ダッシュボード', app: 'health', views: 67, source: 'GA4ホーム画面 実測' },
       { title: '健康状態 統合管理', app: 'health', views: 2, source: 'GA4ホーム画面 実測' },
@@ -379,13 +399,15 @@
       { title: '自分史サイト（専用GA4シート集計）', app: 'history', views: 61, source: 'GA4レポート_自分史サイト 実測' },
       { title: '不屈の人生賛歌：Nobuzi Kitabata 自分史', app: 'history', views: 38, source: 'GA4ホーム画面 実測' },
       { title: 'ムスリム問題ウォッチ（/muslim/ 配下集計）', app: 'muslim', views: 70, source: 'GA4レポート_ムスリムウォッチ（2026-11-08 11:13 実測）' },
-      { title: '保守党 活動可視化ダッシュボード（hoshuto-watch.github.io）', app: 'hoshuto', views: 0, source: 'GA4レポート_保守党ウォッチ 連携済' }
+      { title: '保守党 活動可視化ダッシュボード（hoshuto-watch.github.io）', app: 'hoshuto', views: 0, source: 'GA4レポート_保守党ウォッチ 連携済' },
+      { title: '青い旗ウォッチ（hoshuto-watch.github.io/hatamise/）', app: 'aoihata', views: 0, source: 'GA4レポート_青い旗ウォッチ 連携済' }
     ];
 
     let appData = {
       general: { rows: [], lastUpdated: '' },
       history: { rows: [], lastUpdated: '' },
       hoshuto: { rows: [], lastUpdated: '' },
+      aoihata: { rows: [], lastUpdated: '' },
       muslim:  { rows: [], lastUpdated: '' },
       muslimCategories: [...SHEETS_CONFIG.muslimArchive.fallbackCategories],
       pages: [...BASE_PAGE_DATA]
@@ -499,6 +521,10 @@
           if (parsedFromSummary.rows.length > 0) {
             return parsedFromSummary;
           }
+          // 0件でも「最終更新」が記録されていれば反映する
+          if (parsedFromSummary.lastUpdated && parsedFromSummary.lastUpdated !== config.lastUpdated) {
+            return { rows: [...config.fallbackRows], lastUpdated: parsedFromSummary.lastUpdated, fromFallback: false };
+          }
         }
       } catch (e) {
         console.warn(`[${key}] 要約 fetch skipped:`, e);
@@ -602,7 +628,7 @@
       if (parsedRows.length > 0) {
         return { rows: parsedRows, lastUpdated, fromFallback: false };
       }
-      return { rows: [...config.fallbackRows], lastUpdated: config.lastUpdated, fromFallback: true };
+      return { rows: [...config.fallbackRows], lastUpdated, fromFallback: true };
     }
 
     // ムスリム問題ウォッチの記事DBから登録件数を集計
@@ -645,10 +671,11 @@
       const statusEl = document.getElementById('sync-status');
       statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span> 同期中...`;
 
-      const [genResult, histResult, hoshutoResult, muslimResult, muslimCats] = await Promise.all([
+      const [genResult, histResult, hoshutoResult, aoihataResult, muslimResult, muslimCats] = await Promise.all([
         fetchGAReportSheet('general'),
         fetchGAReportSheet('history'),
         fetchGAReportSheet('hoshuto'),
+        fetchGAReportSheet('aoihata'),
         fetchGAReportSheet('muslim'),
         fetchMuslimArchiveCounts()
       ]);
@@ -656,11 +683,13 @@
       appData.general = genResult;
       appData.history = histResult;
       appData.hoshuto = hoshutoResult;
+      appData.aoihata = aoihataResult;
       appData.muslim  = muslimResult;
       appData.muslimCategories = muslimCats;
 
       const histTotal    = calcCountrySummary(histResult.rows);
       const hoshutoTotal = calcCountrySummary(hoshutoResult.rows);
+      const aoihataTotal = calcCountrySummary(aoihataResult.rows);
       const muslimTotal  = calcCountrySummary(muslimResult.rows);
       const totalMuslimRecords = muslimCats.reduce((s, c) => s + c.count, 0);
 
@@ -681,6 +710,14 @@
           : `GA4レポート_保守党ウォッチ（${hoshutoResult.lastUpdated}）`;
       }
 
+      const aoihataIdx = updatedPages.findIndex(p => p.app === 'aoihata');
+      if (aoihataIdx !== -1) {
+        updatedPages[aoihataIdx].views = aoihataTotal.views;
+        updatedPages[aoihataIdx].source = aoihataTotal.views > 0
+          ? `GA4レポート_青い旗ウォッチ（${aoihataResult.lastUpdated} 実行済）`
+          : `GA4レポート_青い旗ウォッチ（${aoihataResult.lastUpdated}）`;
+      }
+
       const muslimIdx = updatedPages.findIndex(p => p.app === 'muslim');
       if (muslimIdx !== -1) {
         updatedPages[muslimIdx].views = muslimTotal.views;
@@ -690,7 +727,7 @@
 
       appData.pages = updatedPages;
 
-      if (!genResult.fromFallback || !histResult.fromFallback || !hoshutoResult.fromFallback || !muslimResult.fromFallback) {
+      if (!genResult.fromFallback || !histResult.fromFallback || !hoshutoResult.fromFallback || !aoihataResult.fromFallback || !muslimResult.fromFallback) {
         statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> スプレッドシート同期済`;
       } else {
         statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-400"></span> 実測データ表示中`;
@@ -739,11 +776,12 @@
 
     function getMergedCountryRows() {
       const map = new Map();
-      // 総合管理シート ＋ 自分史シート ＋ 保守党ウォッチシート ＋ ムスリムウォッチシートを合算
+      // 総合管理シート ＋ 自分史シート ＋ 保守党ウォッチシート ＋ 青い旗ウォッチシート ＋ ムスリムウォッチシートを合算
       const allSheetRows = [
         ...appData.general.rows,
         ...appData.history.rows,
         ...appData.hoshuto.rows,
+        ...appData.aoihata.rows,
         ...appData.muslim.rows
       ];
 
@@ -771,12 +809,13 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ['all', 'health', 'finance', 'history', 'hoshuto', 'muslim'].forEach(t => {
+      ['all', 'health', 'finance', 'history', 'hoshuto', 'aoihata', 'muslim'].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
+        const extraCol = t === 'muslim' ? 'col-span-2 sm:col-span-2 lg:col-span-1 ' : '';
         if (t === tab) {
-          btn.className = 'flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm';
+          btn.className = `${extraCol}py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition bg-indigo-600 text-white shadow-sm`;
         } else {
-          btn.className = 'flex-1 min-w-[120px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100';
+          btn.className = `${extraCol}py-2.5 px-2.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100`;
         }
       });
 
@@ -796,19 +835,20 @@
       const genSum     = calcCountrySummary(appData.general.rows);
       const histSum    = calcCountrySummary(appData.history.rows);
       const hoshutoSum = calcCountrySummary(appData.hoshuto.rows);
+      const aoihataSum = calcCountrySummary(appData.aoihata.rows);
       const muslimSum  = calcCountrySummary(appData.muslim.rows);
       const mergedRows = getMergedCountryRows();
       const mergedSum  = calcCountrySummary(mergedRows);
 
       if (currentTab === 'all') {
-        document.getElementById('current-view-title').textContent = '🌐 全5アプリ統合サマリー（GA4レポートシート合算実測値）';
-        document.getElementById('last-updated-text').textContent = `保守党シート実行: ${appData.hoshuto.lastUpdated} ／ ムスリムシート実行: ${appData.muslim.lastUpdated} ／ 自分史シート更新: ${appData.history.lastUpdated} ／ 総合管理シート実行: ${appData.general.lastUpdated}`;
+        document.getElementById('current-view-title').textContent = '🌐 全6アプリ統合サマリー（GA4レポートシート合算実測値）';
+        document.getElementById('last-updated-text').textContent = `保守党シート実行: ${appData.hoshuto.lastUpdated} ／ 青い旗シート実行: ${appData.aoihata.lastUpdated} ／ ムスリムシート実行: ${appData.muslim.lastUpdated} ／ 自分史シート更新: ${appData.history.lastUpdated} ／ 総合管理シート実行: ${appData.general.lastUpdated}`;
         document.getElementById('app-comparison-section').classList.remove('hidden');
-        document.getElementById('page-breakdown-badge').textContent = '全5アプリ表示';
+        document.getElementById('page-breakdown-badge').textContent = '全6アプリ表示';
         linkEl.classList.add('hidden');
         sheetLinkEl.classList.add('hidden');
         muslimDbEl.classList.add('hidden');
-        countryNoteEl.textContent = `※各GA4レポートシート合算実測値（総合${genSum.views} + 自分史${histSum.views} + 保守党${hoshutoSum.views} + ムスリム${muslimSum.views} = 計${mergedSum.views} PV）`;
+        countryNoteEl.textContent = `※各GA4レポートシート合算実測値（総合${genSum.views} + 自分史${histSum.views} + 保守党${hoshutoSum.views} + 青い旗${aoihataSum.views} + ムスリム${muslimSum.views} = 計${mergedSum.views} PV）`;
         countryRows = mergedRows;
 
         setKpiValues(
@@ -893,6 +933,31 @@
           hoshutoSum.events
         );
 
+      } else if (currentTab === 'aoihata') {
+        const meta = APP_CATEGORIES.aoihata;
+        document.getElementById('current-view-title').textContent = `${meta.icon} ${meta.name} のアクセス状況（hoshuto-watch.github.io/hatamise/）`;
+        document.getElementById('last-updated-text').textContent = `GA4レポート_青い旗ウォッチ 最終実行: ${appData.aoihata.lastUpdated}`;
+        document.getElementById('app-comparison-section').classList.add('hidden');
+        document.getElementById('page-breakdown-badge').textContent = '青い旗ウォッチのみ';
+        linkEl.href = meta.repoUrl;
+        linkEl.classList.remove('hidden');
+        sheetLinkEl.href = meta.sheetUrl;
+        sheetLinkEl.classList.remove('hidden');
+        muslimDbEl.classList.add('hidden');
+
+        countryRows = [...appData.aoihata.rows].sort((a, b) => b.sessions - a.sessions);
+        countryNoteEl.textContent = '※「GA4レポート_青い旗ウォッチ」（/hatamise/ フィルタ済）の国別実測データ';
+
+        const jpRow = appData.aoihata.rows.find(r => r.country === '日本');
+        setKpiValues(
+          aoihataSum.views, jpRow ? `青い旗シート実測PV (日本${jpRow.views})` : '青い旗シート実測PV',
+          aoihataSum.users, jpRow ? `青い旗シート実測ユーザー (日本${jpRow.users})` : '青い旗シート実測ユーザー',
+          aoihataSum.sessions, jpRow ? `青い旗シート実測セッション (日本${jpRow.sessions})` : '青い旗シート実測セッション',
+          aoihataSum.engaged,
+          `${aoihataSum.rate}%`,
+          aoihataSum.events
+        );
+
       } else {
         // 総合健康管理 (health) または 財務管理 (finance)
         const meta = APP_CATEGORIES[currentTab];
@@ -960,21 +1025,21 @@
         }
 
         return `
-          <div onclick="switchTab('${key}')" class="cursor-pointer border border-slate-200 rounded-xl p-3.5 bg-slate-50/60 hover:bg-white hover:shadow-md transition flex flex-col justify-between">
+          <div onclick="switchTab('${key}')" class="cursor-pointer border border-slate-200 rounded-xl p-4 bg-slate-50/60 hover:bg-white hover:shadow-md transition flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between gap-1 mb-1.5">
-                <span class="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-1 truncate">${meta.icon} ${meta.name}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${meta.badgeClass}">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="font-bold text-slate-800 text-sm flex items-center gap-1.5 whitespace-nowrap">${meta.icon} ${meta.name}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${meta.badgeClass}">
                   シェア ${share}%
                 </span>
               </div>
-              <p class="text-[11px] text-slate-500 mb-3 line-clamp-1">${subDetail}</p>
+              <p class="text-xs text-slate-500 mb-3">${subDetail}</p>
             </div>
             <div>
               <div class="bg-white p-2.5 rounded-lg border border-slate-100 text-center mb-2.5">
-                <div class="text-[10px] text-slate-400">確認済み表示回数 (PV)</div>
-                <div class="font-bold ${views > 0 ? 'text-emerald-600' : 'text-slate-400'} text-lg mt-0.5">
-                  ${views.toLocaleString()} <span class="text-[11px] font-normal">回</span>
+                <div class="text-[11px] text-slate-400">確認済み表示回数 (PV)</div>
+                <div class="font-bold ${views > 0 ? 'text-emerald-600' : 'text-slate-400'} text-xl mt-0.5">
+                  ${views.toLocaleString()} <span class="text-xs font-normal">回</span>
                 </div>
               </div>
               <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
